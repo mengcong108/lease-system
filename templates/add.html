@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>添加职场 - 数科职场租赁管理系统</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Microsoft YaHei', Arial, sans-serif; background: #f0f2f5; color: #333; }
+header { background: #1a73e8; color: white; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+header h1 { font-size: 18px; font-weight: 600; }
+header nav { display: flex; align-items: center; gap: 16px; }
+header a { color: white; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+header .user-info { font-size: 13px; opacity: 0.85; }
+.container { max-width: 100%; margin: 16px auto; padding: 0 12px; }
+footer { text-align: center; padding: 20px; color: #999; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏢 数科职场租赁管理系统</h1>
+  <nav>
+    <a href="/">全部记录</a>
+    <a href="/add">+ 添加职场</a>
+    <a href="/change_password">修改密码</a>
+    <span class="user-info">👤 {{ session.get('username', 'admin') }}</span>
+    <a href="/logout">退出登录</a>
+  </nav>
+</header>
+<div class="container">
+
+<div style="background:white;border-radius:8px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.1);max-width:900px;">
+  <h2 style="margin-bottom:20px;font-size:18px;color:#333;">+ 添加职场</h2>
+  <form method="post" action="/add" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      城市 <span style="color:red">*</span>
+      <input type="text" name="city" required placeholder="如：北京/上海/深圳" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      职场性质
+      <select name="area_type" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+        <option value="">请选择</option>
+        <option value="单独租赁">单独租赁</option>
+        <option value="集团合并办公">集团合并办公</option>
+      </select>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      业务线
+      <select name="business_line" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+        <option value="">请选择</option>
+        <option value="金融">金融</option>
+        <option value="保险">保险</option>
+      </select>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      区域
+      <input type="text" name="area_district" placeholder="如：朝阳区/浦东新区" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      写字楼名称
+      <input type="text" name="building_name" placeholder="如：国贸大厦/中信广场" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      地址
+      <input type="text" name="address" placeholder="详细地址" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      面积(m²)
+      <input type="number" name="area" step="0.01" placeholder="如：150" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      工位数
+      <input type="number" name="workstation_count" step="1" placeholder="如：20" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      月租金(元)
+      <input type="number" name="monthly_rent" step="0.01" placeholder="如：15000" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      租金付款方式 <span style="color:red">*</span>
+      <select name="rent_payment" required style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+        <option value="">请选择</option>
+        <option value="月付">月付</option>
+        <option value="季付">季付</option>
+        <option value="半年付">半年付</option>
+        <option value="年付">年付</option>
+        <option value="一次性付款">一次性付款</option>
+        <option value="其他">其他</option>
+      </select>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      押金(元)
+      <input type="number" name="deposit" step="0.01" placeholder="如：15000" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="grid-column:1/-1;display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      租金付款至（日期）
+      <input type="date" name="rent_paid_to" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      月物业费(元)
+      <input type="number" name="property_fee" step="0.01" placeholder="如：1200" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="grid-column:1/-1;display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      物业费付款至（日期）
+      <input type="date" name="property_paid_to" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      租赁起始日期
+      <input type="date" name="start_date" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      租赁结束日期
+      <input type="date" name="end_date" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      签约主体
+      <input type="text" name="contract_party" placeholder="公司/个人名称" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      钥匙/门禁保管人
+      <input type="text" name="key_keeper" placeholder="保管人姓名" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      房东/联系人
+      <input type="text" name="landlord_name" placeholder="房东姓名" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      房东联系方式
+      <input type="text" name="landlord_contact" placeholder="手机/微信/邮箱" style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </label>
+    <label style="grid-column:1/-1;display:flex;flex-direction:column;gap:4px;font-size:14px;color:#555;">
+      备注
+      <textarea name="notes" rows="3" placeholder="其他补充信息..." style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;resize:vertical;"></textarea>
+    </label>
+    <div style="grid-column:1/-1;display:flex;gap:12px;margin-top:8px;">
+      <button type="submit" style="padding:10px 32px;background:#1a73e8;color:white;border:none;border-radius:6px;font-size:16px;cursor:pointer;">保存</button>
+      <a href="/" style="padding:10px 24px;background:#f1f3f5;color:#333;text-decoration:none;border-radius:6px;font-size:16px;">取消</a>
+    </div>
+  </form>
+</div>
+
+</div>
+<footer>数科职场租赁管理系统 &copy; 2026</footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>职场详情 - 数科职场租赁管理系统</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Microsoft YaHei', Arial, sans-serif; background: #f0f2f5; color: #333; }
+header { background: #1a73e8; color: white; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+header h1 { font-size: 18px; font-weight: 600; }
+header nav { display: flex; align-items: center; gap: 16px; }
+header a { color: white; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+header .user-info { font-size: 13px; opacity: 0.85; }
+.container { max-width: 100%; margin: 16px auto; padding: 0 12px; }
+footer { text-align: center; padding: 20px; color: #999; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏢 数科职场租赁管理系统</h1>
+  <nav>
+    <a href="/">全部记录</a>
+    <a href="/add">+ 添加职场</a>
+    <a href="/change_password">修改密码</a>
+    <span class="user-info">👤 {{ session.get('username', 'admin') }}</span>
+    <a href="/logout">退出登录</a>
+  </nav>
+</header>
+<div class="container">
+
+<div style="background:white;border-radius:8px;padding:32px;box-shadow:0 1px 3px rgba(0,0,0,.1);max-width:900px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+    <h2 style="font-size:20px;color:#333;text-align:center;flex:1;">📍 {{ record.city }} {{ record.area_district }} {% if record.area_type %}({{ record.area_type }}){% endif %}</h2>
+    <a href="/" style="padding:8px 16px;background:#f1f3f5;color:#333;text-decoration:none;border-radius:6px;font-size:14px;">← 返回</a>
+  </div>
+
+  <table style="width:100%;border-collapse:collapse;font-size:14px;">
+    {% set fields = [
+      ('城市', record.city),
+      ('业务线', record.business_line),
+      ('职场性质', record.area_type),
+      ('区域', record.area_district),
+      ('写字楼', record.building_name),
+      ('地址', record.address),
+      ('面积', '%.0f ㎡' % record.area if record.area else '—'),
+      ('工位数', record.workstation_count if record.workstation_count else '—'),
+      ('月租金', '%.0f 元' % record.monthly_rent if record.monthly_rent else '—'),
+      ('押金', '%.0f 元' % record.deposit if record.deposit else '—'),
+      ('付款方式', record.rent_payment),
+      ('租金付款至', record.rent_paid_to.strftime('%Y-%m-%d') if record.rent_paid_to else '—'),
+      ('月物业费', '%.0f 元' % record.property_fee if record.property_fee else '— 元'),
+      ('物业费付款至', record.property_paid_to.strftime('%Y-%m-%d') if record.property_paid_to else '—'),
+      ('钥匙/门禁保管人', record.key_keeper),
+      ('租期', '%s ~ %s' % (record.start_date.strftime('%Y-%m-%d'), record.end_date.strftime('%Y-%m-%d')) if record.start_date and record.end_date else '—'),
+      ('签约主体', record.contract_party),
+      ('房东', record.landlord_name),
+      ('联系方式', record.landlord_contact),
+      ('备注', record.notes),
+    ] %}
+    {% for label, value in fields %}
+    <tr style="border-bottom:1px solid #f1f3f5;">
+      <td style="padding:12px 16px;width:130px;color:#888;background:#fafafa;font-weight:600;text-align:center;">{{ label }}</td>
+      <td style="padding:12px 16px;text-align:center;border-bottom:1px solid #f1f3f5;">
+        {% if label == '月租金' and record.monthly_rent %}
+          <span style="color:#bf360c;font-weight:600;">{{ value }}</span>
+        {% elif label == '租金付款至' and record.rent_paid_to %}
+          {% if record.rent_paid_to < today %}
+          <span style="color:#d32f2f;font-weight:700;background:#ffebee;padding:1px 3px;border-radius:3px;">{{ record.rent_paid_to.strftime('%Y-%m-%d') }}</span>
+          {% else %}
+          {{ record.rent_paid_to.strftime('%Y-%m-%d') }}
+          {% endif %}
+        {% else %}
+          {{ value or '—' }}
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;">
+    <a href="/edit/{{ record.id }}" style="padding:10px 28px;background:#1a73e8;color:white;text-decoration:none;border-radius:6px;font-size:14px;">编辑</a>
+    <a href="/" style="padding:10px 28px;background:#f1f3f5;color:#333;text-decoration:none;border-radius:6px;font-size:14px;">返回列表</a>
+  </div>
+</div>
+
+</div>
+<footer>数科职场租赁管理系统 &copy; 2026</footer>
+</body>
+</html>

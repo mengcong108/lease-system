@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全部记录 - 数科职场租赁管理系统</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif; background: #f0f2f5; color: #333; }
+header { background: #1a73e8; color: white; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+header h1 { font-size: 18px; font-weight: 600; }
+header nav { display: flex; align-items: center; gap: 16px; }
+header a { color: white; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+header .user-info { font-size: 13px; opacity: 0.85; }
+.container { max-width: 100%; margin: 16px auto; padding: 0 12px; overflow-x: visible; }
+
+.flash { padding: 12px 20px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+.flash.success { background: #d4edda; color: #155724; }
+.flash.error { background: #fde8ea; color: #721c24; }
+
+.stats { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.stat-card { background: white; border-radius: 8px; padding: 16px 24px; flex: 1; min-width: 160px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.stat-card .label { font-size: 12px; color: #666; margin-bottom: 4px; }
+.stat-card .value { font-size: 24px; font-weight: 700; color: #1a73e8; }
+.stat-card .value.red { color: #d32f2f; }
+
+.search-bar { background: white; border-radius: 8px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.search-bar input, .search-bar select { padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
+.search-bar input[type="text"] { width: 200px; }
+.search-bar button { padding: 8px 20px; background: #1a73e8; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.search-bar button:hover { background: #1557b0; }
+.search-bar .btn-secondary { background: #6c757d; }
+.search-bar .btn-secondary:hover { background: #545b62; }
+
+.table-wrap { background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.1); overflow: hidden; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead { background: #f8f9fa; }
+th { padding: 10px 12px; text-align: left; font-weight: 600; color: #555; border-bottom: 2px solid #e9ecef; white-space: nowrap; font-size: 13px; }
+td { padding: 8px 12px; border-bottom: 1px solid #f1f3f5; vertical-align: top; font-size: 13px; }
+tr:hover { background: #f8f9fa; }
+
+.tag-badge { padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; display: inline-block; white-space: nowrap; }
+.tag-badge.bl-fin { background: linear-gradient(135deg,#ff6b35,#f7931e); color: #fff; }
+.tag-badge.bl-ins { background: linear-gradient(135deg,#00b4db,#0083b0); color: #fff; }
+.tag-badge.at-single { background: linear-gradient(135deg,#667eea,#764ba2); color: #fff; }
+.tag-badge.at-group { background: linear-gradient(135deg,#11998e,#38ef7d); color: #fff; }
+.tag-badge.rp-month { background: linear-gradient(135deg,#f093fb,#f5576c); color: #fff; }
+.tag-badge.rp-quarter { background: linear-gradient(135deg,#43e97b,#38f9d7); color: #fff; }
+.tag-badge.rp-half { background: linear-gradient(135deg,#fa709a,#fee140); color: #fff; }
+.tag-badge.rp-year { background: linear-gradient(135deg,#a18cd1,#fbc2eb); color: #fff; }
+.tag-badge.rp-once { background: linear-gradient(135deg,#ffecd2,#fcb69f); color: #333; }
+.tag-badge.rp-other { background: #e2e8f0; color: #666; }
+
+.actions { display: flex; gap: 6px; justify-content: center; }
+.btn-group { display: flex; gap: 4px; }
+.btn-detail, .btn-edit, .btn-del { padding: 3px 10px; border-radius: 4px; text-decoration: none; font-size: 12px; cursor: pointer; border: 1px solid; }
+.btn-detail { color: #1a73e8; border-color: #1a73e8; background: transparent; }
+.btn-detail:hover { background: #e8f0fe; }
+.btn-edit { color: #0d9488; border-color: #0d9488; background: transparent; }
+.btn-edit:hover { background: #e6f7f5; }
+.btn-del { color: #dc3545; border-color: #dc3545; background: transparent; }
+.btn-del:hover { background: #fde8ea; }
+
+.overdue-mark { color: #d32f2f; font-weight: 700; background: #ffebee; padding: 1px 3px; border-radius: 3px; }
+
+.pagination { display: flex; justify-content: center; align-items: center; gap: 4px; padding: 16px; }
+.pagination a, .pagination span { padding: 6px 12px; border: 1px solid #ddd; border-radius: 4px; text-decoration: none; color: #333; font-size: 14px; }
+.pagination a:hover { background: #f0f0f0; }
+.pagination .active { background: #1a73e8; color: white; border-color: #1a73e8; }
+
+footer { text-align: center; padding: 20px; color: #999; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏢 数科职场租赁管理系统</h1>
+  <nav>
+    <a href="/">全部记录</a>
+    <a href="/add">+ 添加职场</a>
+    <a href="/change_password">修改密码</a>
+    <span class="user-info">👤 {{ session.get('username', 'admin') }}</span>
+    <a href="/logout">退出登录</a>
+  </nav>
+</header>
+<div class="container">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  {% for category, message in messages %}
+  <div class="flash {{ category }}">{{ message }}</div>
+  {% endfor %}
+  {% endif %}
+  {% endwith %}
+
+  <!-- 逾期提醒 -->
+  {% if overdue_items %}
+  <div style="background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:14px;color:#856404;">
+    ⚠️ <strong>租金付款逾期提醒</strong>（{{ overdue_items|length }} 条）：
+    {% for item in overdue_items[:5] %}
+    {{ item.city }} {{ item.building_name }}（付款至 {{ item.rent_paid_to.strftime('%Y-%m-%d') }}）{% if not loop.last %}、{% endif %}
+    {% endfor %}
+    {% if overdue_items|length > 5 %} 等{% endif %}
+  </div>
+  {% endif %}
+
+  <!-- 统计卡片 -->
+  <div class="stats">
+    <div class="stat-card"><div class="label">记录总数</div><div class="value">{{ total_count }}</div></div>
+    <div class="stat-card"><div class="label">月租金合计</div><div class="value red">{{ "%.0f"|format(total_rent) }} <span style="font-size:11px;font-weight:400;">元</span></div></div>
+    <div class="stat-card"><div class="label">总面积</div><div class="value">{{ "%.0f"|format(total_area) }} <span style="font-size:11px;font-weight:400;">㎡</span></div></div>
+    <div class="stat-card"><div class="label">工位数总计</div><div class="value">{{ total_ws }}</div></div>
+  </div>
+  <div class="stats" style="margin-bottom:20px;">
+    <div class="stat-card"><div class="label">金融月租金</div><div class="value red">{{ "%.0f"|format(fin_rent) }} <span style="font-size:11px;font-weight:400;">元</span></div><div style="font-size:11px;color:#888;margin-top:2px;">面积 {{ "%.0f"|format(fin_area) }}㎡ · 工位 {{ fin_ws }}</div></div>
+    <div class="stat-card"><div class="label">保险月租金</div><div class="value red">{{ "%.0f"|format(ins_rent) }} <span style="font-size:11px;font-weight:400;">元</span></div><div style="font-size:11px;color:#888;margin-top:2px;">面积 {{ "%.0f"|format(ins_area) }}㎡ · 工位 {{ ins_ws }}</div></div>
+  </div>
+
+  <!-- 搜索栏 -->
+  <div class="search-bar">
+    <form method="get" action="/" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+      <input type="text" name="keyword" value="{{ keyword }}" placeholder="搜索城市/写字楼/联系人...">
+      <select name="city">
+        <option value="">全部城市</option>
+        {% for c in cities %}
+        <option value="{{ c }}" {% if city == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+      <select name="business_line">
+        <option value="">全部业务线</option>
+        <option value="金融" {% if business_line == '金融' %}selected{% endif %}>金融</option>
+        <option value="保险" {% if business_line == '保险' %}selected{% endif %}>保险</option>
+      </select>
+      <select name="area_type">
+        <option value="">全部性质</option>
+        <option value="单独租赁" {% if area_type == '单独租赁' %}selected{% endif %}>单独租赁</option>
+        <option value="集团合并办公" {% if area_type == '集团合并办公' %}selected{% endif %}>集团合并办公</option>
+      </select>
+      <select name="rent_payment">
+        <option value="">全部付款方式</option>
+        <option value="月付" {% if rent_payment == '月付' %}selected{% endif %}>月付</option>
+        <option value="季付" {% if rent_payment == '季付' %}selected{% endif %}>季付</option>
+        <option value="半年付" {% if rent_payment == '半年付' %}selected{% endif %}>半年付</option>
+        <option value="年付" {% if rent_payment == '年付' %}selected{% endif %}>年付</option>
+        <option value="一次性付款" {% if rent_payment == '一次性付款' %}selected{% endif %}>一次性付款</option>
+      </select>
+      <button type="submit">筛选</button>
+      <a href="/" class="btn-secondary" style="padding:8px 20px;background:#6c757d;color:white;border-radius:6px;text-decoration:none;font-size:14px;">清空</a>
+    </form>
+  </div>
+
+  <!-- 数据表格 -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:center;width:30px;">#</th>
+          <th style="text-align:center;">业务线</th>
+          <th style="text-align:center;">城市</th>
+          <th style="text-align:center;">区域</th>
+          <th>写字楼</th>
+          <th style="text-align:center;">性质</th>
+          <th style="text-align:right;">面积㎡</th>
+          <th style="text-align:center;">工位</th>
+          <th style="text-align:right;">月租金</th>
+          <th style="text-align:right;">押金</th>
+          <th style="text-align:center;">付款方式</th>
+          <th style="text-align:center;">租金付至</th>
+          <th style="text-align:right;">物业费</th>
+          <th style="text-align:center;">物业付至</th>
+          <th>租期</th>
+          <th style="text-align:center;">保管人</th>
+          <th style="text-align:center;">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr style="background:{{ '#fafcff' if loop.index0 % 2 == 0 else '#ffffff' }}">
+          <td style="text-align:center;color:#bbb;font-size:11px;">{{ r.id }}</td>
+          <td style="text-align:center;">
+            {% if r.business_line == '金融' %}<span class="tag-badge bl-fin">金融</span>
+            {% elif r.business_line == '保险' %}<span class="tag-badge bl-ins">保险</span>
+            {% endif %}
+          </td>
+          <td style="text-align:center;"><strong style="color:#1a56db;font-size:11px;">{{ r.city }}</strong></td>
+          <td style="text-align:center;font-size:11px;">{{ r.area_district or '—' }}</td>
+          <td style="font-size:11px;overflow:hidden;text-overflow:ellipsis;">{{ r.building_name or '—' }}</td>
+          <td style="text-align:center;">
+            {% if r.area_type == '单独租赁' %}<span class="tag-badge at-single">单独</span>
+            {% elif r.area_type == '集团合并办公' %}<span class="tag-badge at-group">集团</span>
+            {% endif %}
+          </td>
+          <td style="text-align:right;font-size:11px;color:#444;">{{ "%.0f"|format(r.area) if r.area else '—' }}</td>
+          <td style="text-align:center;font-size:11px;color:#444;">{{ r.workstation_count if r.workstation_count else '—' }}</td>
+          <td style="text-align:right;font-weight:700;color:#d32f2f;font-size:11px;">{{ "%.0f"|format(r.monthly_rent) }}</td>
+          <td style="text-align:right;font-size:11px;color:#666;">{{ "%.0f"|format(r.deposit) if r.deposit else '—' }}</td>
+          <td style="text-align:center;">
+            {% if r.rent_payment == '月付' %}<span class="tag-badge rp-month">月</span>
+            {% elif r.rent_payment == '季付' %}<span class="tag-badge rp-quarter">季</span>
+            {% elif r.rent_payment == '半年付' %}<span class="tag-badge rp-half">半</span>
+            {% elif r.rent_payment == '年付' %}<span class="tag-badge rp-year">年</span>
+            {% elif r.rent_payment == '一次性付款' %}<span class="tag-badge rp-once">一次</span>
+            {% elif r.rent_payment %}<span class="tag-badge rp-other">{{ r.rent_payment }}</span>
+            {% endif %}
+          </td>
+          <td style="font-size:11px;color:#666;text-align:center;">
+            {% if r.rent_paid_to %}
+              {% if r.rent_paid_to < today %}<span class="overdue-mark">{{ r.rent_paid_to.strftime('%Y-%m-%d') }}</span>
+              {% else %}{{ r.rent_paid_to.strftime('%Y-%m-%d') }}
+              {% endif %}
+            {% else %}<span style="color:#ccc;">—</span>
+            {% endif %}
+          </td>
+          <td style="text-align:right;font-size:11px;color:#666;">{{ "%.0f"|format(r.property_fee) if r.property_fee else '—' }}</td>
+          <td style="text-align:center;font-size:11px;color:#666;">
+            {% if r.property_paid_to %}{{ r.property_paid_to.strftime('%Y-%m-%d') }}{% else %}<span style="color:#ccc;">—</span>{% endif %}
+          </td>
+          <td style="font-size:10px;color:#555;text-align:center;">
+            {% if r.start_date and r.end_date %}{{ r.start_date.strftime('%Y-%m-%d') }}~{{ r.end_date.strftime('%Y-%m-%d') }}{% else %}—{% endif %}
+          </td>
+          <td style="font-size:11px;text-align:center;overflow:hidden;text-overflow:ellipsis;">{{ r.key_keeper or '—' }}</td>
+          <td style="text-align:center;">
+            <div class="btn-group">
+              <a href="/detail/{{ r.id }}" class="btn-detail">详</a>
+              <a href="/edit/{{ r.id }}" class="btn-edit">编</a>
+              <form method="post" action="/delete/{{ r.id }}" onsubmit="return confirm('确认删除？')" style="display:inline;">
+                <button type="submit" class="btn-del">删</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 分页 -->
+  {% if pagination.pages > 1 %}
+  <div class="pagination">
+    {% if pagination.has_prev %}
+    <a href="?page={{ pagination.prev_num }}&keyword={{ keyword }}&city={{ city }}&business_line={{ business_line }}&area_type={{ area_type }}&rent_payment={{ rent_payment }}">上一页</a>
+    {% endif %}
+    {% for p in pagination.iter_pages() %}
+    {% if p %}
+    <a href="?page={{ p }}&keyword={{ keyword }}&city={{ city }}&business_line={{ business_line }}&area_type={{ area_type }}&rent_payment={{ rent_payment }}" {% if p == pagination.page %}class="active"{% endif %}>{{ p }}</a>
+    {% else %}
+    <span>…</span>
+    {% endif %}
+    {% endfor %}
+    {% if pagination.has_next %}
+    <a href="?page={{ pagination.next_num }}&keyword={{ keyword }}&city={{ city }}&business_line={{ business_line }}&area_type={{ area_type }}&rent_payment={{ rent_payment }}">下一页</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+<footer>数科职场租赁管理系统 &copy; 2026</footer>
+</body>
+</html>

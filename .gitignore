@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+data/
+*.db
+cloudflared.exe
+ngrok.zip
+cf_tunnel.log
+cf_tunnel.err
+dist/
+.DS_Store
